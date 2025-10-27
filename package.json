@@ -8,7 +8,8 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "commit": "git add . && git commit -m \"changes\" && git push origin main"
   },
   "dependencies": {
     "@react-native-community/slider": "^5.0.1",
