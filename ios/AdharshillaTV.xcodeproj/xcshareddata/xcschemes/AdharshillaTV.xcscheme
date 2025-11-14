@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "AdharshillaTV.app"
-               BlueprintName = "AdharshillaTV"
-               ReferencedContainer = "container:AdharshillaTV.xcodeproj">
+               BuildableName = "AppshalaTV.app"
+               BlueprintName = "AppshalaTV"
+               ReferencedContainer = "container:AppshalaTV.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "AdharshillaTVTests.xctest"
-               BlueprintName = "AdharshillaTVTests"
-               ReferencedContainer = "container:AdharshillaTV.xcodeproj">
+               BuildableName = "AppshalaTVTests.xctest"
+               BlueprintName = "AppshalaTVTests"
+               ReferencedContainer = "container:AppshalaTV.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "AdharshillaTV.app"
-            BlueprintName = "AdharshillaTV"
-            ReferencedContainer = "container:AdharshillaTV.xcodeproj">
+            BuildableName = "AppshalaTV.app"
+            BlueprintName = "AppshalaTV"
+            ReferencedContainer = "container:AppshalaTV.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "AdharshillaTV.app"
-            BlueprintName = "AdharshillaTV"
-            ReferencedContainer = "container:AdharshillaTV.xcodeproj">
+            BuildableName = "AppshalaTV.app"
+            BlueprintName = "AppshalaTV"
+            ReferencedContainer = "container:AppshalaTV.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

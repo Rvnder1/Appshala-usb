@@ -1,0 +1,478 @@
+{
+  "version": "1.0.0",
+  "curriculum_name": "Adharshila Foundational Learning",
+  "weeks": [
+    {
+      "week_id": 1,
+      "week_name": "Week 1",
+      "days": [
+        {
+          "day_id": 1,
+          "day_name": "Day 1",
+          "lessons": [
+            {
+              "id": "W1D1L1",
+              "title": "Gratitude towards Family & Friends",
+              "duration": "01:19",
+              "video_file": "Week_01/Day_1/Beera_in_the_forest.mp4",
+              "thumbnail_file": "Week_01/Day_1/Beera_in_the_forest_thumb.png",
+              "jaadui": [
+                {
+                  "id": "jp_1"
+                }, {
+                  "id": "jp_4"
+                }]
+            },
+            {
+              "id": "W1D1L2",
+              "title": "Animals Around Us",
+              "duration": "01:27",
+              "video_file": "Week_01/Day_1/Animals_Around_Us.mp4",
+              "thumbnail_file": "Week_01/Day_1/Animals_Around_Us_thumb.png"
+            },
+            {
+              "id": "W1D1L3",
+              "title": "My Family and Me",
+              "duration": "02:21",
+              "video_file": "Week_01/Day_1/My_Family_and_Me.mp4",
+              "thumbnail_file": "Week_01/Day_1/My_Family_and_Me_thumb.png"
+            },
+            {
+              "id": "W1D1L4",
+              "title": "Stamp and Print",
+              "duration": "02:09",
+              "video_file": "Week_01/Day_1/Stamp_and_Print.mp4",
+              "thumbnail_file": "Week_01/Day_1/Stamp_and_Print_thumb.png"
+            },
+            {
+              "id": "W1D1L5",
+              "title": "Keep Me Where I Belong",
+              "duration": "02:18",
+              "video_file": "Week_01/Day_1/Keep_Me_Where_I_Belong.mp4",
+              "thumbnail_file": "Week_01/Day_1/Keep_Me_Where_I_Belong_thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 2,
+          "day_name": "Day 2",
+          "lessons": [
+            {
+              "id": "W1D2L1",
+              "title": "Vegetables",
+              "duration": "02:20",
+              "video_file": "Week_01/Day_2/vegetables.mp4",
+              "thumbnail_file": "Week_01/Day_2/vegetables_thumb.png"
+            },
+            {
+              "id": "W1D2L2",
+              "title": "Colors Around Us",
+              "duration": "02:05",
+              "video_file": "Week_01/Day_2/Colors_around_us.mp4",
+              "thumbnail_file": "Week_01/Day_2/Colors_around_us_thumb.png"
+            },
+            {
+              "id": "W1D2L3",
+              "title": "Guess the sound",
+              "duration": "02:29",
+              "video_file": "Week_01/Day_2/Guess_the_sound.mp4",
+              "thumbnail_file": "Week_01/Day_2/Guess_the_sound_thumb.png"
+            },
+            {
+              "id": "W1D2L4",
+              "title": "Artistic Adventure",
+              "duration": "01:39",
+              "video_file": "Week_01/Day_2/Artistic_Adventure.mp4",
+              "thumbnail_file": "Week_01/Day_2/Artistic_Adventure_thumb.png"
+            },
+            {
+              "id": "W1D2L5",
+              "title": "Grow a plant",
+              "duration": "01:21",
+              "video_file": "Week_01/Day_2/Grow_a_plant.mp4",
+              "thumbnail_file": "Week_01/Day_2/Grow_a_plant_thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 3,
+          "day_name": "Day 3",
+          "lessons": [
+            {
+              "id": "W1D3L1",
+              "title": "Environment",
+              "duration": "01:29",
+              "video_file": "Week_01/Day_3/Nonu_cleans_the_forest.mp4",
+              "thumbnail_file": "Week_01/Day_3/Nonu_cleans_the_forest_thumb.png"
+            },
+            {
+              "id": "W1D3L2",
+              "title": "Shapes around us",
+              "duration": "02:04",
+              "video_file": "Week_01/Day_3/Shapes_around_us.mp4",
+              "thumbnail_file": "Week_01/Day_3/Shapes_around_us_thumb.png"
+            },
+            {
+              "id": "W1D3L3",
+              "title": "Who am I",
+              "duration": "02:44",
+              "video_file": "Week_01/Day_3/Who_am_I.mp4",
+              "thumbnail_file": "Week_01/Day_3/Who_am_I_thumb.png"
+            },
+            {
+              "id": "W1D3L4",
+              "title": "Sandy Discoveries",
+              "duration": "01:38",
+              "video_file": "Week_01/Day_3/Sandy_Discoveries.mp4",
+              "thumbnail_file": "Week_01/Day_3/Sandy_Discoveries_thumb.png"
+            },
+            {
+              "id": "W1D3L5",
+              "title": "Scavenger Hunt",
+              "duration": "01:58",
+              "video_file": "Week_01/Day_3/Scavenger_Hunt.mp4",
+              "thumbnail_file": "Week_01/Day_3/Scavenger_Hunt_thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 4,
+          "day_name": "Day 4",
+          "lessons": [
+            {
+              "id": "W1D4L1",
+              "title": "Friendship and Cooperation",
+              "duration": "02:04",
+              "video_file": "Week_01/Day_4/The_grand_tower_adventure.mp4",
+              "thumbnail_file": "Week_01/Day_4/The_grand_tower_adventure_thumb.png"
+            },
+            {
+              "id": "W1D4L2",
+              "title": "Exploring my anganwadi centre",
+              "duration": "02:34",
+              "video_file": "Week_01/Day_4/Exploring_my_aanganwadi_centre.mp4",
+              "thumbnail_file": "Week_01/Day_4/Exploring_my_aanganwadi_centre_thumb.png"
+            },
+            {
+              "id": "W1D4L3",
+              "title": "Playing with Sounds",
+              "duration": "01:36",
+              "video_file": "Week_01/Day_4/Playing_with_Sounds.mp4",
+              "thumbnail_file": "Week_01/Day_4/Playing_with_Sounds_thumb.png"
+            },
+            {
+              "id": "W1D4L4",
+              "title": "My storage box",
+              "duration": "02:05",
+              "video_file": "Week_01/Day_4/My_storage_box.mp4",
+              "thumbnail_file": "Week_01/Day_4/My_storage_box_thumb.png"
+            },
+            {
+              "id": "W1D4L5",
+              "title": "My Family and Me",
+              "duration": "02:21",
+              "video_file": "Week_01/Day_1/My_Family_and_Me.mp4",
+              "thumbnail_file": "Week_01/Day_1/My_Family_and_Me_thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 5,
+          "day_name": "Day 5",
+          "lessons": [
+            {
+              "id": "W1D5L1",
+              "title": "Body Parts",
+              "duration": "00:57",
+              "video_file": "Week_01/Day_5/Bodyparts_rhyme.mp4",
+              "thumbnail_file": "Week_01/Day_5/Bodyparts_rhyme_thumb.png"
+            },
+            {
+              "id": "W1D5L2",
+              "title": "Animals Around Us",
+              "duration": "01:27",
+              "video_file": "Week_01/Day_1/Animals_Around_Us.mp4",
+              "thumbnail_file": "Week_01/Day_1/Animals_Around_Us_thumb.png"
+            },
+            {
+              "id": "W1D5L3",
+              "title": "Guess the sound",
+              "duration": "02:29",
+              "video_file": "Week_01/Day_2/Guess_the_sound.mp4",
+              "thumbnail_file": "Week_01/Day_2/Guess_the_sound_thumb.png"
+            },
+            {
+              "id": "W1D5L4",
+              "title": "Paper Ball Mosaic",
+              "duration": "01:00",
+              "video_file": "Week_01/Day_5/Paper_Ball_Mosaic.mp4",
+              "thumbnail_file": "Week_01/Day_5/Paper_Ball_Mosaic_Thumb.png"
+            },
+            {
+              "id": "W1D5L5",
+              "title": "Loud or Soft",
+              "duration": "01:33",
+              "video_file": "Week_01/Day_5/Loud_or_Soft.mp4",
+              "thumbnail_file": "Week_01/Day_5/Loud_or_Soft_Thumb.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week_id": 2,
+      "week_name": "Week 2",
+      "days": [
+        {
+          "day_id": 1,
+          "day_name": "Day 1",
+          "lessons": [
+            {
+              "id": "W2D1L1",
+              "title": "Vegetables",
+              "duration": "02:20",
+              "video_file": "Week_01/Day_2/vegetables.mp4",
+              "thumbnail_file": "Week_01/Day_2/vegetables_thumb.png"
+            },
+            {
+              "id": "W2D1L2",
+              "title": "Exploring my anganwadi centre",
+              "duration": "02:34",
+              "video_file": "Week_01/Day_4/Exploring_my_aanganwadi_centre.mp4",
+              "thumbnail_file": "Week_01/Day_4/Exploring_my_aanganwadi_centre_thumb.png"
+            },
+            {
+              "id": "W2D1L3",
+              "title": "Guess the sound",
+              "duration": "02:29",
+              "video_file": "Week_01/Day_2/Guess_the_sound.mp4",
+              "thumbnail_file": "Week_01/Day_2/Guess_the_sound_thumb.png"
+            },
+            {
+              "id": "W2D1L4",
+              "title": "Fun with Shapes",
+              "duration": "01:25",
+              "video_file": "Week_02/Day_1/Fun_with_Shapes.mp4",
+              "thumbnail_file": "Week_02/Day_1/Fun_with_Shapes_thumb.png"
+            },
+            {
+              "id": "W2D1L5",
+              "title": "My Family and Me",
+              "duration": "02:21",
+              "video_file": "Week_01/Day_1/My_Family_and_Me.mp4",
+              "thumbnail_file": "Week_01/Day_1/My_Family_and_Me_thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 2,
+          "day_name": "Day 2",
+          "lessons": [
+            {
+              "id": "W2D2L1",
+              "title": "Body Parts",
+              "duration": "00:57",
+              "video_file": "Week_01/Day_5/Bodyparts_rhyme.mp4",
+              "thumbnail_file": "Week_01/Day_5/Bodyparts_rhyme_thumb.png"
+            },
+            {
+              "id": "W2D2L2",
+              "title": "Colors Around Us",
+              "duration": "02:05",
+              "video_file": "Week_01/Day_2/Colors_around_us.mp4",
+              "thumbnail_file": "Week_01/Day_2/Colors_around_us_thumb.png"
+            },
+            {
+              "id": "W2D2L3",
+              "title": "Playing with Sounds",
+              "duration": "01:36",
+              "video_file": "Week_01/Day_4/Playing_with_Sounds.mp4",
+              "thumbnail_file": "Week_01/Day_4/Playing_with_Sounds_thumb.png"
+            },
+            {
+              "id": "W2D2L4",
+              "title": "Stamp and Print",
+              "duration": "02:09",
+              "video_file": "Week_01/Day_1/Stamp_and_Print.mp4",
+              "thumbnail_file": "Week_01/Day_1/Stamp_and_Print_thumb.png"
+            },
+            {
+              "id": "W2D2L5",
+              "title": "Clean Clean Clean",
+              "duration": "01:49",
+              "video_file": "Week_02/Day_2/Clean_Clean_Clean.mp4",
+              "thumbnail_file": "Week_02/Day_2/Clean_Clean_Clean_thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 3,
+          "day_name": "Day 3",
+          "lessons": [
+            {
+              "id": "W2D3L1",
+              "title": "Gratitude towards Family & Friends",
+              "duration": "01:19",
+              "video_file": "Week_01/Day_1/Beera_in_the_forest.mp4",
+              "thumbnail_file": "Week_01/Day_1/Beera_in_the_forest_thumb.png"
+            },
+            {
+              "id": "W2D3L2",
+              "title": "Shapes around us",
+              "duration": "02:04",
+              "video_file": "Week_01/Day_3/Shapes_around_us.mp4",
+              "thumbnail_file": "Week_01/Day_3/Shapes_around_us_thumb.png"
+            },
+            {
+              "id": "W2D3L3",
+              "title": "Animals Around Us",
+              "duration": "01:27",
+              "video_file": "Week_01/Day_1/Animals_Around_Us.mp4",
+              "thumbnail_file": "Week_01/Day_1/Animals_Around_Us_thumb.png"
+            },
+            {
+              "id": "W2D3L4",
+              "title": "Origami fun",
+              "duration": "02:45",
+              "video_file": "Week_02/Day_3/Origami_fun.mp4",
+              "thumbnail_file": "Week_02/Day_3/Origami_fun_thumb.png"
+            },
+            {
+              "id": "W2D3L5",
+              "title": "Loud or Soft",
+              "duration": "01:33",
+              "video_file": "Week_01/Day_5/Loud_or_Soft.mp4",
+              "thumbnail_file": "Week_01/Day_5/Loud_or_Soft_Thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 4,
+          "day_name": "Day 4",
+          "lessons": [
+            {
+              "id": "W2D4L1",
+              "title": "Environment",
+              "duration": "01:29",
+              "video_file": "Week_01/Day_3/Nonu_cleans_the_forest.mp4",
+              "thumbnail_file": "Week_01/Day_3/Nonu_cleans_the_forest_thumb.png"
+            },
+            {
+              "id": "W2D4L2",
+              "title": "Playing with Jigsaw Puzzles",
+              "duration": "01:51",
+              "video_file": "Week_02/Day_4/Playing_with_Jigsaw_Puzzles.mp4",
+              "thumbnail_file": "Week_02/Day_4/Playing_with_Jigsaw_Puzzles_thumb.png"
+            },
+            {
+              "id": "W2D4L3",
+              "title": "Who am I",
+              "duration": "02:44",
+              "video_file": "Week_01/Day_3/Who_am_I.mp4",
+              "thumbnail_file": "Week_01/Day_3/Who_am_I_thumb.png"
+            },
+            {
+              "id": "W2D4L4",
+              "title": "Sandy Discoveries",
+              "duration": "01:38",
+              "video_file": "Week_01/Day_3/Sandy_Discoveries.mp4",
+              "thumbnail_file": "Week_01/Day_3/Sandy_Discoveries_thumb.png"
+            },
+            {
+              "id": "W2D4L5",
+              "title": "Scavenger Hunt",
+              "duration": "01:58",
+              "video_file": "Week_01/Day_3/Scavenger_Hunt.mp4",
+              "thumbnail_file": "Week_01/Day_3/Scavenger_Hunt_thumb.png"
+            }
+          ]
+        },
+        {
+          "day_id": 5,
+          "day_name": "Day 5",
+          "lessons": [
+            {
+              "id": "W2D5L1",
+              "title": "Friendship and Cooperation",
+              "duration": "02:04",
+              "video_file": "Week_01/Day_4/The_grand_tower_adventure.mp4",
+              "thumbnail_file": "Week_01/Day_4/The_grand_tower_adventure_thumb.png"
+            },
+            {
+              "id": "W2D5L2",
+              "title": "Colors Around Us",
+              "duration": "02:05",
+              "video_file": "Week_01/Day_2/Colors_around_us.mp4",
+              "thumbnail_file": "Week_01/Day_2/Colors_around_us_thumb.png"
+            },
+            {
+              "id": "W2D5L3",
+              "title": "Understanding_Myself",
+              "duration": "01:42",
+              "video_file": "Week_02/Day_5/Understanding_Myself.mp4",
+              "thumbnail_file": "Week_02/Day_5/Understanding_Myself_thumb.png"
+            },
+            {
+              "id": "W2D5L4",
+              "title": "Artistic Adventure",
+              "duration": "01:39",
+              "video_file": "Week_01/Day_2/Artistic_Adventure.mp4",
+              "thumbnail_file": "Week_01/Day_2/Artistic_Adventure_thumb.png"
+            },
+            {
+              "id": "W2D5L5",
+              "title": "Grow a plant",
+              "duration": "01:21",
+              "video_file": "Week_01/Day_2/Grow_a_plant.mp4",
+              "thumbnail_file": "Week_01/Day_2/Grow_a_plant_thumb.png"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "jaadui": [
+    {
+      "id": "jp_1",
+      "category": "book",
+      "name": "Story Book - Animals Around Us",
+      "code": "SB001",
+      "image": "require('../../assets/jaadui-pitara/p1.png')"
+    },
+    {
+      "id": "jp_1",
+      "category": "book",
+      "name": "Story Book - Animals Around Us",
+      "code": "SB001",
+      "image": "require('../../assets/jaadui-pitara/p1.png')"
+    },
+    {
+      "id": "jp_1",
+      "category": "book",
+      "name": "Story Book - Animals Around Us",
+      "code": "SB001",
+      "image": "require('../../assets/jaadui-pitara/p1.png')"
+    },
+    {
+      "id": "jp_1",
+      "category": "book",
+      "name": "Story Book - Animals Around Us",
+      "code": "SB001",
+      "image": "require('../../assets/jaadui-pitara/p1.png')"
+    },
+    {
+      "id": "jp_1",
+      "category": "book",
+      "name": "Story Book - Animals Around Us",
+      "code": "SB001",
+      "image": "require('../../assets/jaadui-pitara/p1.png')"
+    },
+    {
+      "id": "jp_1",
+      "category": "book",
+      "name": "Story Book - Animals Around Us",
+      "code": "SB001",
+      "image": "require('../../assets/jaadui-pitara/p1.png')"
+    },
+  ]
+}

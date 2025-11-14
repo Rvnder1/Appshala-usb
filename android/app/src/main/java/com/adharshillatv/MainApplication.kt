@@ -1,4 +1,4 @@
-package com.adharshillatv
+package com.appshalatv
 
 import android.app.Application
 import com.facebook.react.PackageList

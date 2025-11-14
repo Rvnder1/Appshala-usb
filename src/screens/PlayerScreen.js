@@ -1,5 +1,3 @@
-
-
 // import React, { useRef, useState, useEffect } from 'react';
 // import {
 //   View,
@@ -12,13 +10,14 @@
 //   Image,
 //   Switch,
 //   Animated,
+//   Alert,
 // } from 'react-native';
 // import Video from 'react-native-video';
 // import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 // import Slider from '@react-native-community/slider';
 // import { jaaduiPitaraItems } from '../api/mockJaaduiPitara';
 // import JaaduiPitaraModal from '../components/JaaduiPitaraModal';
-
+// import NextVideoPopup from '../components/NextVideoPopup.';
 
 
 // const formatTime = (seconds) => {
@@ -27,10 +26,13 @@
 //   return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
 // };
 
+
 // const PlayerScreen = ({ route, navigation }) => {
 //   const videoRef = useRef(null);
 //   const hideTimerRef = useRef(null);
-//   const playlistAnim = useRef(new Animated.Value(400)).current; // Start off-screen
+//   const playlistAnim = useRef(new Animated.Value(400)).current;
+//   const overlayRef = useRef(null);
+
 
 //   const {
 //     videoUrl,
@@ -40,6 +42,7 @@
 //     weekId = 1,
 //     dayId = 1
 //   } = route.params || {};
+
 
 //   const [status, setStatus] = useState({
 //     isPaused: false,
@@ -54,16 +57,16 @@
 //   const [focusedButton, setFocusedButton] = useState(null);
 //   const [showPlaylist, setShowPlaylist] = useState(false);
 //   const [showJaaduiPitara, setShowJaaduiPitara] = useState(false);
-
-
+//   const [showNextVideoPopup, setShowNextVideoPopup] = useState(false);
+//   const [nextVideoCountdown, setNextVideoCountdown] = useState(5);
+//   const [videoEnded, setVideoEnded] = useState(false);
+//   const [userClosedPopup, setUserClosedPopup] = useState(false);
+  
 //   const hasNextVideo = currentVideoIndex < videoList.length - 1;
-
-//   // Get Jaadui Pitara items for current lesson
 //   const currentLessonKey = `${weekId}_${dayId}_${currentVideoIndex + 1}`;
 //   const pitaraItems = jaaduiPitaraItems[currentLessonKey] || [];
 
 
-//   // Animate playlist slide up/down
 //   useEffect(() => {
 //     Animated.spring(playlistAnim, {
 //       toValue: showPlaylist ? 0 : 400,
@@ -72,10 +75,19 @@
 //     }).start();
 //   }, [showPlaylist]);
 
+
 //   useEffect(() => {
 //     const backAction = () => {
 //       if (showPlaylist) {
 //         setShowPlaylist(false);
+//         return true;
+//       }
+//       if (showJaaduiPitara) {
+//         setShowJaaduiPitara(false);
+//         return true;
+//       }
+//       if (showNextVideoPopup) {
+//         setShowNextVideoPopup(false);
 //         return true;
 //       }
 //       navigation.goBack();
@@ -83,22 +95,48 @@
 //     };
 //     const backHandler = BackHandler.addEventListener("hardwareBackPress", backAction);
 //     return () => backHandler.remove();
-//   }, [navigation, showPlaylist]);
+//   }, [navigation, showPlaylist, showJaaduiPitara, showNextVideoPopup]);
+
+
+//   useEffect(() => {
+//     const timeRemaining = status.duration - status.currentTime;
+    
+//     if (timeRemaining <= 5 && timeRemaining > 0 && hasNextVideo && !userClosedPopup && !videoEnded) {
+//       setShowNextVideoPopup(true);
+//       setNextVideoCountdown(Math.ceil(timeRemaining));
+//     } else {
+//       if (timeRemaining > 5) {
+//         setShowNextVideoPopup(false);
+//       }
+//     }
+//   }, [status.currentTime, status.duration, hasNextVideo, userClosedPopup, videoEnded]);
+
+
+//   useEffect(() => {
+//     if (!showControls && overlayRef.current) {
+//       setTimeout(() => {
+//         overlayRef.current?.focus();
+//       }, 100);
+//     }
+//   }, [showControls]);
+
 
 //   const startHideTimer = () => {
 //     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
 //     if (!status.isPaused) {
 //       hideTimerRef.current = setTimeout(() => {
 //         setShowControls(false);
-//         setShowPlaylist(false); // Also hide playlist
+//         setShowPlaylist(false);
 //       }, 5000);
 //     }
 //   };
+
 
 //   const showControlsAndResetTimer = () => {
 //     setShowControls(true);
 //     startHideTimer();
 //   };
+
 
 //   useEffect(() => {
 //     if (status.isPaused) {
@@ -109,27 +147,76 @@
 //     }
 //   }, [status.isPaused]);
 
+
 //   const handlePlayPause = () => {
 //     setStatus(prev => ({ ...prev, isPaused: !prev.isPaused }));
 //   };
+
 
 //   const handleMuteToggle = () => {
 //     setStatus(prev => ({ ...prev, isMuted: !prev.isMuted }));
 //     showControlsAndResetTimer();
 //   };
 
-//   const handleVideoEnd = () => {
-//     if (autoPlay && hasNextVideo) {
-//       playNextVideo();
-//     } else {
-//       navigation.goBack();
+
+//   const skipForward = () => {
+//     if (videoRef.current && status.currentTime + 10 < status.duration) {
+//       videoRef.current.seek(status.currentTime + 10);
+//       showControlsAndResetTimer();
 //     }
 //   };
+
+
+//   const skipBackward = () => {
+//     if (videoRef.current && status.currentTime - 10 > 0) {
+//       videoRef.current.seek(status.currentTime - 10);
+//       showControlsAndResetTimer();
+//     }
+//   };
+
+
+//   const handleVideoEnd = () => {
+//     setVideoEnded(true);
+//     setStatus(prev => ({ ...prev, isPaused: true }));
+    
+//     if (autoPlay && hasNextVideo && !userClosedPopup) {
+//       playNextVideo();
+//     } else {
+//       setShowNextVideoPopup(false);
+//     }
+//   };
+
+//   // --- NEW: Production Change 1: Handle video playback errors ---
+//   const handleVideoError = (error) => {
+//     console.error("Video Playback Error:", error);
+//     Alert.alert(
+//       'Playback Error',
+//       'Could not play the video. Please ensure the USB drive is still connected and try again.',
+//       [
+//         {
+//           text: 'Go Back',
+//           onPress: () => navigation.goBack(),
+//         },
+//       ]
+//     );
+//   };
+
 
 //   const playNextVideo = () => {
 //     if (hasNextVideo) {
 //       const nextIndex = currentVideoIndex + 1;
 //       const nextVid = videoList[nextIndex];
+
+//       // --- NEW: Production Change 2: Validate that a video URL exists ---
+//       if (!nextVid || !nextVid.videoUrl) {
+//         Alert.alert('Missing Video', 'The next lesson does not have a video file associated with it.');
+//         return;
+//       }
+
+//       setUserClosedPopup(false);
+//       setVideoEnded(false);
+//       setShowNextVideoPopup(false);
+
 
 //       navigation.replace('Player', {
 //         videoUrl: nextVid.videoUrl,
@@ -142,8 +229,18 @@
 //     }
 //   };
 
+
 //   const playVideoFromList = (video, index) => {
+//     // --- NEW: Production Change 2: Validate that a video URL exists ---
+//     if (!video || !video.videoUrl) {
+//       Alert.alert('Missing Video', 'This lesson does not have a video file associated with it.');
+//       return;
+//     }
+
 //     setShowPlaylist(false);
+//     setUserClosedPopup(false);
+//     setVideoEnded(false);
+    
 //     navigation.replace('Player', {
 //       videoUrl: video.videoUrl,
 //       videoTitle: video.title,
@@ -154,10 +251,24 @@
 //     });
 //   };
 
+
 //   const togglePlaylist = () => {
 //     setShowPlaylist(prev => !prev);
 //     showControlsAndResetTimer();
 //   };
+
+
+//   const handlePopupClose = () => {
+//     setShowNextVideoPopup(false);
+//     setUserClosedPopup(true);
+//   };
+
+
+//   const handlePlayNowFromPopup = () => {
+//     setShowNextVideoPopup(false);
+//     playNextVideo();
+//   };
+
 
 //   const renderThumbnail = ({ item, index }) => {
 //     const isCurrentVideo = index === currentVideoIndex;
@@ -165,6 +276,7 @@
 //     const imageSource = typeof item.thumbnailUrl === 'number'
 //       ? item.thumbnailUrl
 //       : { uri: item.thumbnailUrl };
+
 
 //     return (
 //       <Pressable
@@ -199,12 +311,12 @@
 //     );
 //   };
 
+
 //   return (
 //     <View style={styles.container}>
-//       {/* Video Player */}
 //       <Video
 //         ref={videoRef}
-//         source={videoUrl}
+//         source={{ uri: videoUrl }} // Corrected source prop
 //         style={styles.videoPlayer}
 //         controls={false}
 //         paused={status.isPaused}
@@ -214,14 +326,12 @@
 //         onLoadStart={() => setStatus(prev => ({ ...prev, isBuffering: true }))}
 //         onLoad={meta => setStatus(prev => ({ ...prev, duration: meta.duration, isBuffering: false }))}
 //         onProgress={progress => setStatus(prev => ({ ...prev, currentTime: progress.currentTime }))}
-//         onError={(error) => console.error("Video Error:", error)}
+//         onError={handleVideoError} // NEW: Error handling
 //       />
 
 
-//       {/* AR View & Jaadul Pitara Buttons - Floating on Video */}
 //       {showControls && !status.isBuffering && (
 //         <View style={styles.floatingButtons}>
-//           {/* AR View Button */}
 //           <Pressable
 //             style={[
 //               styles.arButton,
@@ -241,7 +351,7 @@
 //             <Text style={styles.arButtonText}>AR View</Text>
 //           </Pressable>
 
-//           {/* Jaadul Pitara Button */}
+
 //           <Pressable
 //             style={[
 //               styles.jaaduiButton,
@@ -262,18 +372,26 @@
 //         </View>
 //       )}
 
-//       {/* Invisible catch-all overlay */}
+
 //       {!showControls && !status.isBuffering && (
 //         <Pressable
+//           ref={overlayRef}
 //           style={styles.invisibleOverlay}
-//           onPress={showControlsAndResetTimer}
-//           onFocus={showControlsAndResetTimer}
+//           onPress={() => {
+//             setShowControls(true);
+//             startHideTimer();
+//           }}
+//           onFocus={() => {
+//             // Don't show controls on focus, only on press
+//           }}
+//           hasTVPreferredFocus={true}
+//           focusable={true}
 //         >
 //           <View />
 //         </Pressable>
 //       )}
 
-//       {/* Loading Indicator */}
+
 //       {status.isBuffering && (
 //         <View style={styles.loadingContainer}>
 //           <ActivityIndicator size="large" color="white" />
@@ -281,13 +399,12 @@
 //         </View>
 //       )}
 
-//       {/* Controls Overlay */}
+
 //       {showControls && !status.isBuffering && (
 //         <Pressable
 //           style={styles.controlsOverlay}
 //           onPress={showControlsAndResetTimer}
 //         >
-//           {/* Top Bar */}
 //           <View style={styles.topBar}>
 //             <Pressable
 //               style={[
@@ -312,46 +429,89 @@
 //           </View>
 
 
-
-//           {/* Spacer */}
 //           <View style={styles.spacer} />
 
-//           {/* Bottom Controls */}
+
 //           <View style={styles.bottomControls}>
-//             {/* Progress Bar */}
 //             <View style={styles.progressContainer}>
-//               <Text style={styles.timeText}>{formatTime(status.currentTime)}</Text>
-//               <Slider
-//                 style={styles.slider}
-//                 minimumValue={0}
-//                 maximumValue={status.duration}
-//                 value={status.currentTime}
-//                 minimumTrackTintColor="#FF0000"
-//                 maximumTrackTintColor="rgba(255, 255, 255, 0.3)"
-//                 thumbTintColor="#FF0000"
-//                 onSlidingComplete={value => {
-//                   if (videoRef.current) {
-//                     videoRef.current.seek(value);
-//                   }
-//                   showControlsAndResetTimer();
-//                 }}
-//                 onFocus={showControlsAndResetTimer}
-//               />
-//               <Text style={styles.timeText}>{formatTime(status.duration)}</Text>
+//                 <Text style={styles.timeText}>{formatTime(status.currentTime)}</Text>
+                
+//                 <Pressable
+//                     style={[
+//                     styles.skipButton,
+//                     focusedButton === 'skip_back' && styles.buttonFocused
+//                     ]}
+//                     onPress={skipBackward}
+//                     onFocus={() => {
+//                     setFocusedButton('skip_back');
+//                     showControlsAndResetTimer();
+//                     }}
+//                     onBlur={() => setFocusedButton(null)}
+//                 >
+//                     <Icon name="rewind-10" size={24} color="white" />
+//                 </Pressable>
+
+
+//                 <Pressable
+//                     style={[
+//                     styles.skipButton,
+//                     focusedButton === 'skip_forward' && styles.buttonFocused
+//                     ]}
+//                     onPress={skipForward}
+//                     onFocus={() => {
+//                     setFocusedButton('skip_forward');
+//                     showControlsAndResetTimer();
+//                     }}
+//                     onBlur={() => setFocusedButton(null)}
+//                 >
+//                     <Icon name="fast-forward-10" size={24} color="white" />
+//                 </Pressable>
+                
+//                 <Slider
+//                     style={styles.slider}
+//                     minimumValue={0}
+//                     maximumValue={status.duration}
+//                     value={status.currentTime}
+//                     minimumTrackTintColor="#FF0000"
+//                     maximumTrackTintColor="rgba(255, 255, 255, 0.3)"
+//                     thumbTintColor="#FF0000"
+//                     onSlidingComplete={value => {
+//                     if (videoRef.current) {
+//                         videoRef.current.seek(value);
+//                     }
+//                     showControlsAndResetTimer();
+//                     }}
+//                     onFocus={() => {
+//                     setFocusedButton('slider');
+//                     showControlsAndResetTimer();
+//                     }}
+//                     onBlur={() => setFocusedButton(null)}
+//                 />
+
+
+//                 <Text style={styles.timeText}>{formatTime(status.duration)}</Text>
 //             </View>
 
 
-//             {/* Control Buttons Row */}
 //             <View style={styles.controlsRow}>
-//               {/* Left Controls - Play & Sound Only */}
 //               <View style={styles.leftControls}>
-//                 {/* Play/Pause */}
 //                 <Pressable
 //                   style={[
 //                     styles.iconButton,
 //                     focusedButton === 'play' && styles.buttonFocused
 //                   ]}
-//                   onPress={handlePlayPause}
+//                   onPress={() => {
+//                     if (videoEnded) {
+//                       if (videoRef.current) {
+//                         videoRef.current.seek(0);
+//                         setStatus(prev => ({ ...prev, isPaused: false }));
+//                         setVideoEnded(false);
+//                         setUserClosedPopup(false);
+//                       }
+//                     } else {
+//                       handlePlayPause();
+//                     }
+//                   }}
 //                   onFocus={() => {
 //                     setFocusedButton('play');
 //                     showControlsAndResetTimer();
@@ -360,16 +520,16 @@
 //                   hasTVPreferredFocus={true}
 //                 >
 //                   <Icon
-//                     name={status.isPaused ? "play" : "pause"}
+//                     name={videoEnded ? "replay" : (status.isPaused ? "play" : "pause")}
 //                     size={36}
 //                     color="white"
 //                   />
 //                   <Text style={styles.buttonLabel}>
-//                     {status.isPaused ? "Play" : "Stop"}
+//                     {videoEnded ? "Replay" : (status.isPaused ? "Play" : "Stop")}
 //                   </Text>
 //                 </Pressable>
 
-//                 {/* Sound */}
+
 //                 <Pressable
 //                   style={[
 //                     styles.iconButton,
@@ -391,9 +551,8 @@
 //                 </Pressable>
 //               </View>
 
-//               {/* Right Controls - Next, Playlist, AutoPlay */}
+
 //               <View style={styles.rightControls}>
-//                 {/* Next */}
 //                 {hasNextVideo && (
 //                   <Pressable
 //                     style={[
@@ -412,7 +571,7 @@
 //                   </Pressable>
 //                 )}
 
-//                 {/* Playlist Button */}
+
 //                 <Pressable
 //                   style={[
 //                     styles.iconButton,
@@ -429,7 +588,7 @@
 //                   <Text style={styles.buttonLabel}>Playlist</Text>
 //                 </Pressable>
 
-//                 {/* AutoPlay */}
+
 //                 <View style={styles.autoPlayContainer}>
 //                   <Switch
 //                     value={autoPlay}
@@ -441,19 +600,16 @@
 //                 </View>
 //               </View>
 //             </View>
-
 //           </View>
 //         </Pressable>
 //       )}
 
-//       {/* Slide-Up Playlist Overlay - Like Prime Video */}
+
 //       {showPlaylist && (
 //         <Animated.View
 //           style={[
 //             styles.playlistOverlay,
-//             {
-//               transform: [{ translateY: playlistAnim }]
-//             }
+//             { transform: [{ translateY: playlistAnim }] }
 //           ]}
 //         >
 //           <View style={styles.playlistHeader}>
@@ -466,6 +622,7 @@
 //             </Pressable>
 //           </View>
 
+
 //           <FlatList
 //             data={videoList}
 //             renderItem={renderThumbnail}
@@ -474,7 +631,8 @@
 //           />
 //         </Animated.View>
 //       )}
-//       {/* Jaadui Pitara Modal */}
+
+
 //       <JaaduiPitaraModal
 //         visible={showJaaduiPitara}
 //         onClose={() => setShowJaaduiPitara(false)}
@@ -482,9 +640,21 @@
 //         focusedButton={focusedButton}
 //         setFocusedButton={setFocusedButton}
 //       />
+
+
+//       <NextVideoPopup
+//         visible={showNextVideoPopup}
+//         onClose={handlePopupClose}
+//         onPlayNow={handlePlayNowFromPopup}
+//         nextVideo={hasNextVideo ? videoList[currentVideoIndex + 1] : null}
+//         countdown={nextVideoCountdown}
+//         focusedButton={focusedButton}
+//         setFocusedButton={setFocusedButton}
+//       />
 //     </View>
 //   );
 // };
+
 
 // const styles = StyleSheet.create({
 //   container: {
@@ -554,12 +724,9 @@
 //     fontSize: 16,
 //     marginTop: 5,
 //   },
-
-//   // Floating Buttons (center-right of screen)
 //   floatingButtons: {
 //     position: 'absolute',
-//     top: '45%',
-//     bottom: 130,
+//     top: '55%',
 //     right: 40,
 //     flexDirection: 'row',
 //     alignItems: 'center',
@@ -569,31 +736,30 @@
 //   arButton: {
 //     flexDirection: 'row',
 //     alignItems: 'center',
-//     backgroundColor: 'rgba(0, 0, 0, 0.6)',
-//     paddingVertical: 12,
-//     paddingHorizontal: 18,
+//     backgroundColor: 'rgba(0, 0, 0, 0.7)',
+//     paddingVertical: 10,
+//     paddingHorizontal: 15,
 //     borderRadius: 8,
-//     gap: 8,
+//     gap: 6,
 //     borderWidth: 1,
 //     borderColor: 'rgba(255, 255, 255, 0.3)',
 //   },
 //   arButtonText: {
 //     color: 'white',
-//     fontSize: 16,
+//     fontSize: 15,
 //     fontWeight: '600',
 //   },
 //   jaaduiButton: {
 //     backgroundColor: '#FFFFFF',
-//     paddingVertical: 12,
-//     paddingHorizontal: 20,
+//     paddingVertical: 10,
+//     paddingHorizontal: 18,
 //     borderRadius: 8,
 //   },
 //   jaaduiButtonText: {
 //     color: '#0a0e28',
-//     fontSize: 16,
+//     fontSize: 15,
 //     fontWeight: 'bold',
 //   },
-
 //   spacer: {
 //     flex: 1,
 //   },
@@ -608,8 +774,14 @@
 //   },
 //   slider: {
 //     flex: 1,
-//     marginHorizontal: 15,
+//     marginHorizontal: 10,
 //     height: 40,
+//   },
+//   skipButton: {
+//     padding: 8,
+//     borderRadius: 30,
+//     marginHorizontal: 10,
+//     backgroundColor: 'rgba(0, 0, 0, 0.5)',
 //   },
 //   timeText: {
 //     color: 'white',
@@ -629,6 +801,7 @@
 //   rightControls: {
 //     flexDirection: 'row',
 //     alignItems: 'center',
+//     gap: 25,
 //   },
 //   iconButton: {
 //     alignItems: 'center',
@@ -651,7 +824,6 @@
 //     fontSize: 16,
 //     fontWeight: '600',
 //   },
-//   // Playlist Overlay Styles
 //   playlistOverlay: {
 //     position: 'absolute',
 //     bottom: 0,
@@ -723,7 +895,26 @@
 //   },
 // });
 
+
 // export default PlayerScreen;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -741,11 +932,18 @@ import {
   Image,
   Switch,
   Animated,
+  Alert,
 } from 'react-native';
 import Video from 'react-native-video';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Slider from '@react-native-community/slider';
-import { jaaduiPitaraItems } from '../api/mockJaaduiPitara';
+
+// --- CHANGE 1: Import the new ContentService ---
+import { ContentService } from '../api/ContentService';
+
+// --- REMOVED: No longer need the old mock data ---
+// import { jaaduiPitaraItems } from '../api/mockJaaduiPitara';
+
 import JaaduiPitaraModal from '../components/JaaduiPitaraModal';
 import NextVideoPopup from '../components/NextVideoPopup.';
 
@@ -759,6 +957,7 @@ const PlayerScreen = ({ route, navigation }) => {
   const videoRef = useRef(null);
   const hideTimerRef = useRef(null);
   const playlistAnim = useRef(new Animated.Value(400)).current;
+  const overlayRef = useRef(null);
 
   const {
     videoUrl,
@@ -782,20 +981,39 @@ const PlayerScreen = ({ route, navigation }) => {
   const [focusedButton, setFocusedButton] = useState(null);
   const [showPlaylist, setShowPlaylist] = useState(false);
   const [showJaaduiPitara, setShowJaaduiPitara] = useState(false);
-  
-  // NEW: Next Video Popup States
   const [showNextVideoPopup, setShowNextVideoPopup] = useState(false);
   const [nextVideoCountdown, setNextVideoCountdown] = useState(5);
   const [videoEnded, setVideoEnded] = useState(false);
   const [userClosedPopup, setUserClosedPopup] = useState(false);
+  
+  // --- CHANGE 2: Create state to hold the Pitara items ---
+  const [pitaraItems, setPitaraItems] = useState([]);
 
   const hasNextVideo = currentVideoIndex < videoList.length - 1;
 
-  // Get Jaadui Pitara items for current lesson
-  const currentLessonKey = `${weekId}_${dayId}_${currentVideoIndex + 1}`;
-  const pitaraItems = jaaduiPitaraItems[currentLessonKey] || [];
+  // --- REMOVED: Old logic for getting Pitara items is no longer needed here ---
+  // const currentLessonKey = `${weekId}_${dayId}_${currentVideoIndex + 1}`;
+  // const pitaraItems = jaaduiPitaraItems[currentLessonKey] || [];
 
-  // Animate playlist slide up/down
+  // --- CHANGE 3: Add a useEffect to load all content when the video changes ---
+  useEffect(() => {
+    const loadContentForVideo = async () => {
+      // Initialize the USB service to get the base path.
+      // This is safe to call multiple times as the service caches the result.
+      await ContentService.initialize();
+      
+      // Use the ContentService to get the Pitara items for the current video.
+      // The service now contains all the complex logic for finding the data.
+      const items = ContentService.getPitaraItemsForVideo(weekId, dayId, currentVideoIndex);
+      setPitaraItems(items);
+    };
+
+    loadContentForVideo();
+    
+    // This effect will re-run whenever the user navigates to a new video
+    // (i.e., when weekId, dayId, or currentVideoIndex changes).
+  }, [weekId, dayId, currentVideoIndex]);
+
   useEffect(() => {
     Animated.spring(playlistAnim, {
       toValue: showPlaylist ? 0 : 400,
@@ -810,14 +1028,21 @@ const PlayerScreen = ({ route, navigation }) => {
         setShowPlaylist(false);
         return true;
       }
+      if (showJaaduiPitara) {
+        setShowJaaduiPitara(false);
+        return true;
+      }
+      if (showNextVideoPopup) {
+        setShowNextVideoPopup(false);
+        return true;
+      }
       navigation.goBack();
       return true;
     };
     const backHandler = BackHandler.addEventListener("hardwareBackPress", backAction);
     return () => backHandler.remove();
-  }, [navigation, showPlaylist]);
+  }, [navigation, showPlaylist, showJaaduiPitara, showNextVideoPopup]);
 
-  // NEW: Show Next Video Popup when 5 seconds left
   useEffect(() => {
     const timeRemaining = status.duration - status.currentTime;
     
@@ -830,6 +1055,14 @@ const PlayerScreen = ({ route, navigation }) => {
       }
     }
   }, [status.currentTime, status.duration, hasNextVideo, userClosedPopup, videoEnded]);
+
+  useEffect(() => {
+    if (!showControls && overlayRef.current) {
+      setTimeout(() => {
+        overlayRef.current?.focus();
+      }, 100);
+    }
+  }, [showControls]);
 
   const startHideTimer = () => {
     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
@@ -864,12 +1097,24 @@ const PlayerScreen = ({ route, navigation }) => {
     showControlsAndResetTimer();
   };
 
-  // UPDATED: Handle video end with replay logic
+  const skipForward = () => {
+    if (videoRef.current && status.currentTime + 10 < status.duration) {
+      videoRef.current.seek(status.currentTime + 10);
+      showControlsAndResetTimer();
+    }
+  };
+
+  const skipBackward = () => {
+    if (videoRef.current && status.currentTime - 10 > 0) {
+      videoRef.current.seek(status.currentTime - 10);
+      showControlsAndResetTimer();
+    }
+  };
+
   const handleVideoEnd = () => {
     setVideoEnded(true);
     setStatus(prev => ({ ...prev, isPaused: true }));
     
-    // Only auto-play if user didn't close the popup
     if (autoPlay && hasNextVideo && !userClosedPopup) {
       playNextVideo();
     } else {
@@ -877,13 +1122,32 @@ const PlayerScreen = ({ route, navigation }) => {
     }
   };
 
-  // UPDATED: Reset states when playing next video
+  // --- NEW: Production Change 1: Handle video playback errors ---
+  const handleVideoError = (error) => {
+    console.error("Video Playback Error:", error);
+    Alert.alert(
+      'Playback Error',
+      'Could not play the video. Please ensure the USB drive is still connected and try again.',
+      [
+        {
+          text: 'Go Back',
+          onPress: () => navigation.goBack(),
+        },
+      ]
+    );
+  };
+
   const playNextVideo = () => {
     if (hasNextVideo) {
       const nextIndex = currentVideoIndex + 1;
       const nextVid = videoList[nextIndex];
 
-      // Reset states
+      // --- NEW: Production Change 2: Validate that a video URL exists ---
+      if (!nextVid || !nextVid.videoUrl) {
+        Alert.alert('Missing Video', 'The next lesson does not have a video file associated with it.');
+        return;
+      }
+
       setUserClosedPopup(false);
       setVideoEnded(false);
       setShowNextVideoPopup(false);
@@ -900,6 +1164,12 @@ const PlayerScreen = ({ route, navigation }) => {
   };
 
   const playVideoFromList = (video, index) => {
+    // --- NEW: Production Change 2: Validate that a video URL exists ---
+    if (!video || !video.videoUrl) {
+      Alert.alert('Missing Video', 'This lesson does not have a video file associated with it.');
+      return;
+    }
+
     setShowPlaylist(false);
     setUserClosedPopup(false);
     setVideoEnded(false);
@@ -919,13 +1189,11 @@ const PlayerScreen = ({ route, navigation }) => {
     showControlsAndResetTimer();
   };
 
-  // NEW: Handle popup close
   const handlePopupClose = () => {
     setShowNextVideoPopup(false);
     setUserClosedPopup(true);
   };
 
-  // NEW: Handle Play Now from popup
   const handlePlayNowFromPopup = () => {
     setShowNextVideoPopup(false);
     playNextVideo();
@@ -973,10 +1241,9 @@ const PlayerScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      {/* Video Player */}
       <Video
         ref={videoRef}
-        source={videoUrl}
+        source={{ uri: videoUrl }}
         style={styles.videoPlayer}
         controls={false}
         paused={status.isPaused}
@@ -986,10 +1253,9 @@ const PlayerScreen = ({ route, navigation }) => {
         onLoadStart={() => setStatus(prev => ({ ...prev, isBuffering: true }))}
         onLoad={meta => setStatus(prev => ({ ...prev, duration: meta.duration, isBuffering: false }))}
         onProgress={progress => setStatus(prev => ({ ...prev, currentTime: progress.currentTime }))}
-        onError={(error) => console.error("Video Error:", error)}
+        onError={handleVideoError}
       />
 
-      {/* AR View & Jaadul Pitara Buttons */}
       {showControls && !status.isBuffering && (
         <View style={styles.floatingButtons}>
           <Pressable
@@ -1011,38 +1277,47 @@ const PlayerScreen = ({ route, navigation }) => {
             <Text style={styles.arButtonText}>AR View</Text>
           </Pressable>
 
-          <Pressable
-            style={[
-              styles.jaaduiButton,
-              focusedButton === 'jaadui' && styles.buttonFocused
-            ]}
-            onPress={() => {
-              setShowJaaduiPitara(true);
-              showControlsAndResetTimer();
-            }}
-            onFocus={() => {
-              setFocusedButton('jaadui');
-              showControlsAndResetTimer();
-            }}
-            onBlur={() => setFocusedButton(null)}
-          >
-            <Text style={styles.jaaduiButtonText}>Jaadui Pitara</Text>
-          </Pressable>
+          {/* --- CHANGE 4: Conditionally render the Pitara button --- */}
+          {pitaraItems && pitaraItems.length > 0 && (
+            <Pressable
+              style={[
+                styles.jaaduiButton,
+                focusedButton === 'jaadui' && styles.buttonFocused
+              ]}
+              onPress={() => {
+                setShowJaaduiPitara(true);
+                showControlsAndResetTimer();
+              }}
+              onFocus={() => {
+                setFocusedButton('jaadui');
+                showControlsAndResetTimer();
+              }}
+              onBlur={() => setFocusedButton(null)}
+            >
+              <Text style={styles.jaaduiButtonText}>Jaadui Pitara</Text>
+            </Pressable>
+          )}
         </View>
       )}
 
-      {/* Invisible catch-all overlay */}
       {!showControls && !status.isBuffering && (
         <Pressable
+          ref={overlayRef}
           style={styles.invisibleOverlay}
-          onPress={showControlsAndResetTimer}
-          onFocus={showControlsAndResetTimer}
+          onPress={() => {
+            setShowControls(true);
+            startHideTimer();
+          }}
+          onFocus={() => {
+            // Don't show controls on focus, only on press
+          }}
+          hasTVPreferredFocus={true}
+          focusable={true}
         >
           <View />
         </Pressable>
       )}
 
-      {/* Loading Indicator */}
       {status.isBuffering && (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="white" />
@@ -1050,7 +1325,6 @@ const PlayerScreen = ({ route, navigation }) => {
         </View>
       )}
 
-      {/* Controls Overlay */}
       {showControls && !status.isBuffering && (
         <Pressable
           style={styles.controlsOverlay}
@@ -1084,6 +1358,37 @@ const PlayerScreen = ({ route, navigation }) => {
           <View style={styles.bottomControls}>
             <View style={styles.progressContainer}>
               <Text style={styles.timeText}>{formatTime(status.currentTime)}</Text>
+              
+              <Pressable
+                  style={[
+                    styles.skipButton,
+                    focusedButton === 'skip_back' && styles.buttonFocused
+                  ]}
+                  onPress={skipBackward}
+                  onFocus={() => {
+                    setFocusedButton('skip_back');
+                    showControlsAndResetTimer();
+                  }}
+                  onBlur={() => setFocusedButton(null)}
+              >
+                  <Icon name="rewind-10" size={24} color="white" />
+              </Pressable>
+
+              <Pressable
+                  style={[
+                    styles.skipButton,
+                    focusedButton === 'skip_forward' && styles.buttonFocused
+                  ]}
+                  onPress={skipForward}
+                  onFocus={() => {
+                    setFocusedButton('skip_forward');
+                    showControlsAndResetTimer();
+                  }}
+                  onBlur={() => setFocusedButton(null)}
+              >
+                  <Icon name="fast-forward-10" size={24} color="white" />
+              </Pressable>
+              
               <Slider
                 style={styles.slider}
                 minimumValue={0}
@@ -1098,14 +1403,18 @@ const PlayerScreen = ({ route, navigation }) => {
                   }
                   showControlsAndResetTimer();
                 }}
-                onFocus={showControlsAndResetTimer}
+                onFocus={() => {
+                  setFocusedButton('slider');
+                  showControlsAndResetTimer();
+                }}
+                onBlur={() => setFocusedButton(null)}
               />
+
               <Text style={styles.timeText}>{formatTime(status.duration)}</Text>
             </View>
 
             <View style={styles.controlsRow}>
               <View style={styles.leftControls}>
-                {/* UPDATED: Play/Pause/Replay Button */}
                 <Pressable
                   style={[
                     styles.iconButton,
@@ -1113,7 +1422,6 @@ const PlayerScreen = ({ route, navigation }) => {
                   ]}
                   onPress={() => {
                     if (videoEnded) {
-                      // Replay current video
                       if (videoRef.current) {
                         videoRef.current.seek(0);
                         setStatus(prev => ({ ...prev, isPaused: false }));
@@ -1212,7 +1520,6 @@ const PlayerScreen = ({ route, navigation }) => {
         </Pressable>
       )}
 
-      {/* Playlist Overlay */}
       {showPlaylist && (
         <Animated.View
           style={[
@@ -1239,7 +1546,6 @@ const PlayerScreen = ({ route, navigation }) => {
         </Animated.View>
       )}
 
-      {/* Jaadui Pitara Modal */}
       <JaaduiPitaraModal
         visible={showJaaduiPitara}
         onClose={() => setShowJaaduiPitara(false)}
@@ -1248,7 +1554,6 @@ const PlayerScreen = ({ route, navigation }) => {
         setFocusedButton={setFocusedButton}
       />
 
-      {/* NEW: Next Video Popup */}
       <NextVideoPopup
         visible={showNextVideoPopup}
         onClose={handlePopupClose}
@@ -1332,8 +1637,7 @@ const styles = StyleSheet.create({
   },
   floatingButtons: {
     position: 'absolute',
-    bottom: 130,
-    top: '55%',      
+    top: '55%',
     right: 40,
     flexDirection: 'row',
     alignItems: 'center',
@@ -1381,8 +1685,14 @@ const styles = StyleSheet.create({
   },
   slider: {
     flex: 1,
-    marginHorizontal: 15,
+    marginHorizontal: 10,
     height: 40,
+  },
+  skipButton: {
+    padding: 8,
+    borderRadius: 30,
+    marginHorizontal: 10,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   timeText: {
     color: 'white',
