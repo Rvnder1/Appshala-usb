@@ -430,49 +430,5 @@
         }
       ]
     }
-  ],
-  "jaadui": [
-    {
-      "id": "jp_1",
-      "category": "book",
-      "name": "Story Book - Animals Around Us",
-      "code": "SB001",
-      "image": "require('../../assets/jaadui-pitara/p1.png')"
-    },
-    {
-      "id": "jp_1",
-      "category": "book",
-      "name": "Story Book - Animals Around Us",
-      "code": "SB001",
-      "image": "require('../../assets/jaadui-pitara/p1.png')"
-    },
-    {
-      "id": "jp_1",
-      "category": "book",
-      "name": "Story Book - Animals Around Us",
-      "code": "SB001",
-      "image": "require('../../assets/jaadui-pitara/p1.png')"
-    },
-    {
-      "id": "jp_1",
-      "category": "book",
-      "name": "Story Book - Animals Around Us",
-      "code": "SB001",
-      "image": "require('../../assets/jaadui-pitara/p1.png')"
-    },
-    {
-      "id": "jp_1",
-      "category": "book",
-      "name": "Story Book - Animals Around Us",
-      "code": "SB001",
-      "image": "require('../../assets/jaadui-pitara/p1.png')"
-    },
-    {
-      "id": "jp_1",
-      "category": "book",
-      "name": "Story Book - Animals Around Us",
-      "code": "SB001",
-      "image": "require('../../assets/jaadui-pitara/p1.png')"
-    },
   ]
 }

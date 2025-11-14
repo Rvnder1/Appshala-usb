@@ -38,8 +38,8 @@ const SIDEBAR_COLLAPSED_WIDTH = 80;
 const menuItems = [
   { id: 'home', icon: 'home-variant-outline', label: 'Home' },
   { id: 'search', icon: 'magnify', label: 'Search' },
-  { id: 'ar', icon: 'scan-helper', label: 'View In AR' },
-  { id: 'attendance', icon: 'account-multiple-outline', label: 'Attendance' },
+  // { id: 'ar', icon: 'scan-helper', label: 'View In AR' },
+  // { id: 'attendance', icon: 'account-multiple-outline', label: 'Attendance' },
 ];
 
 // ----- REUSABLE COMPONENTS -----
