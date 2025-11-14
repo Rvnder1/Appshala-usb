@@ -1,7 +1,7 @@
 // src/api/mockJaaduiPitara.js
 
 export const jaaduiPitaraItems = {
-  // Format: "week_day_lesson"
+ 
   "1_1_1": [
     {
       id: "jp_1",

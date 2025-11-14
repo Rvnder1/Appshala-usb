@@ -4,7 +4,7 @@ import { View, StyleSheet, Animated } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useTVEventHandler } from 'react-native';
 
-// Import your SVG logo as a React component
+
 import Logo from '../../assets/logo.svg';
 
 const SplashScreen = ({ navigation }) => {
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#0a0e28', // A fallback color in case the gradient fails
+    backgroundColor: '#0a0e28', 
   },
 });
 

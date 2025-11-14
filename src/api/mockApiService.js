@@ -92,8 +92,6 @@ export const fetchVideos = (weekId = 1, dayId = 1) => {
 
   return new Promise((resolve) => {
     setTimeout(() => {
-      // For now, return all videos regardless of week/day
-      // Later you can add logic to filter by weekId and dayId
       resolve({
         data: { videos: allDummyVideos },
       });
